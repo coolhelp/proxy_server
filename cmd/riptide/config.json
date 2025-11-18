@@ -1,0 +1,85 @@
+{
+  "server": {
+    "logging": "fatal",
+    "inflation": 0,
+    "sni-check": false,
+    "node-name": "main-node",
+    "update-interval": 10,
+    "source-ips": [
+      "212.7.202.130",
+      "185.122.168.112",
+      "185.122.168.113",
+      "185.122.168.114",
+      "185.122.168.115"
+    ],
+    "retries": {
+      "max-retries": 5,
+      "timeout": 2
+    }
+  },
+  "clickhouse": {
+    "host": "62.112.11.134:9000",
+    "username": "default",
+    "password": "VC{!s6Xa*}M,lGy("
+  },
+  "api": [
+    {
+      "name": "coldproxy",
+      "base-url": "http://127.0.0.1:8000/api",
+      "api-key": "8d5d7afd-0849-4015-8c50-097a1335b115",
+      "default-package": "residential",
+      "legacy": false,
+      "ports": {
+        "userpass": "8080-8080",
+        "ipauth": "9999-9999"
+      }
+    }
+
+
+  ],
+  "subnets": [
+  ],
+  "ipv6": [
+
+  ],
+  "upstream": [
+    {
+      "name": "residential",
+      "ips": [
+        "http://aaaa:10989"
+      ],
+      "user": "aa",
+      "password": "aaaa",
+      "mapping": {
+        "country": "country",
+        "city": "city",
+        "state": "state",
+        "session": "session",
+        "time": "time"
+      },
+      "separator": "-",
+      "format-in": "username",
+      "weight": 80,
+      "package": "s3taticresi"
+    },
+    {
+      "name": "residential",
+      "ips": [
+        "http://aaaa:10989"
+      ],
+      "user": "aa",
+      "password": "aaaa",
+      "mapping": {
+        "country": "country",
+        "city": "city",
+        "state": "state",
+        "session": "session",
+        "time": "time"
+      },
+      "separator": "-",
+      "format-in": "username",
+      "weight": 20,
+      "package": "s3taticresi"
+    }
+  ]
+}

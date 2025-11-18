@@ -1,0 +1,9 @@
+[EU-nodes]
+node-1 ansible_host=5.223.50.42 ansible_user=root
+node-2 ansible_host=5.161.120.216 ansible_user=root
+node-3 ansible_host=91.107.218.116 ansible_user=root
+
+
+
+sudo ip route add local 64.112.98.0/24 dev enp1s0f0
+sudo ip addr add 64.112.98.0/24 dev enp1s0f0

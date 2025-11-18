@@ -1,0 +1,30 @@
+---
+- hosts: all
+  become: yes
+  serial: 1
+  vars:
+    ansible_ssh_common_args: '-o StrictHostKeyChecking=no'
+  tasks:
+    - name: Stop Riptide service
+      ansible.builtin.systemd:
+        name: riptide
+        state: stopped
+
+    - name: Replace Riptide binary
+      ansible.builtin.copy:
+        src: ../build/riptide
+        dest: /root/riptide/riptide
+        mode: '0755'
+    - name: Upload config.json file
+      ansible.builtin.copy:
+        src: ../config.json
+        dest: /root/riptide/config.json
+        mode: '0644'
+    - name: Ensure riptide binary is executable
+      ansible.builtin.file:
+        path: /root/riptide/riptide
+        mode: '0755'
+    - name: Start Riptide service
+      ansible.builtin.systemd:
+        name: riptide
+        state: started
